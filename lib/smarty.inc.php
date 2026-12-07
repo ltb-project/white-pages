@@ -99,4 +99,20 @@ function split_value($value,$separator) {
 
 }
 
+# Register the functions above in Smarty
+# Functions called from templates as {fn($x)} must be registered as modifiers
+# with recent Smarty versions
+function register_smarty_plugins($smarty) {
+
+    $smarty->registerPlugin("function", "get_attribute", "get_attribute");
+    $smarty->registerPlugin("function", "get_list_value", "get_list_value");
+    $smarty->registerPlugin("modifier", "convert_ldap_date", "convert_ldap_date");
+    $smarty->registerPlugin("modifier", "convert_ad_date", "convert_ad_date");
+    $smarty->registerPlugin("modifier", "convert_guid_value", "convert_guid_value");
+    $smarty->registerPlugin("modifier", "convert_bytes", "convert_bytes");
+    $smarty->registerPlugin("modifier", "split_value", "split_value");
+    $smarty->registerPlugin("modifier", "var_export", "var_export");
+
+}
+
 ?>
