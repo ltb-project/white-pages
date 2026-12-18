@@ -42,6 +42,7 @@ if ($ldap) {
         $attributes[] = $attributes_map[$item]['attribute'];
 
     # Search for entries
+    $ldapInstance->ldap_user_base = $ldap_user_base;
     [$ldap, $result, $nb_entries, $entries, $size_limit_reached] = $ldapInstance->search($ldap_search_filter, $attributes, $attributes_map, null, null, $result_items);
 
 }
