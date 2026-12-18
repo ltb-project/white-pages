@@ -31,6 +31,7 @@ if ($ldap) {
         $gallery_filter = "(&".$gallery_filter."(memberOf=".$_GET['groupdn']."))";
     }
 
+    $ldapInstance->ldap_user_base = $ldap_user_base;
     [$ldap, $result, $nb_entries, $entries, $size_limit_reached] = $ldapInstance->search($gallery_filter, $attributes, $attributes_map, $gallery_title, $gallery_sortby, array());
 
 }
