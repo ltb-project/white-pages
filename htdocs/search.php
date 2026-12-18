@@ -24,6 +24,7 @@ if (isset($_POST["search"]) and $_POST["search"]) {
     $ldap_filter .= "))";
 
     $attributes_list = array();
+    $ldapInstance->ldap_user_base = $ldap_user_base;
     [$ldap,$result,$nb_entries,$entries,$size_limit_reached] = $ldapInstance->search($ldap_filter, $attributes_list, $attributes_map, $search_result_title, $search_result_sortby, $result_items);
 
     if ($result == "noentriesfound") {
