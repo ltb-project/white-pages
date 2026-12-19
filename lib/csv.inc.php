@@ -1,13 +1,16 @@
 <?php
 
-function array2csv(array &$array) {
+function array2csv(array &$array, $utf8_bom = false) {
    if (count($array) == 0) {
      return null;
    }
    ob_start();
    $df = fopen("php://output", 'w');
+   if ($utf8_bom) {
+      fwrite($df, "\xEF\xBB\xBF");
+   }
    foreach ($array as $row) {
-      fputcsv($df, $row);
+      fputcsv($df, $row, ',', '"', '\\');
    }
    fclose($df);
    return ob_get_clean();

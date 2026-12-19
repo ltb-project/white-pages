@@ -140,7 +140,7 @@ if ($result == "") {
                     $csv_array[] = $csv_entry;
                 }
                 download_send_headers($csv_filename);
-                echo array2csv($csv_array);
+                echo array2csv($csv_array, !empty($csv_utf8_bom));
                 die();
             }
 
