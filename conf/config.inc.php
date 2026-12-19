@@ -178,6 +178,7 @@ $http_url = "http://localhost/wp";
 
 # CSV
 $use_csv = true;
+$csv_utf8_bom = false;
 $csv_filename = "white_pages_export_" . date("Y-m-d") . ".csv";
 $csv_items = array('firstname', 'lastname', 'mail','organization');
 
